@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineTicket - Đặt Vé Xem Phim Trực Tuyến</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🎬 <span>CineTicket</span></div>
+    <nav><a href="#">Trang chủ</a><a href="#movies-container">Lịch chiếu</a></nav>
+    <nav>
+     <a href="#">Trang chủ</a>
+     <a href="#movies-container">Lịch chiếu</a>
+     <div id="authHeader" style="display: inline-block; margin-left: 20px;">
+       <!-- Tự động đổi giữa nút Đăng nhập và Tên tài khoản -->
+     </div>
+   </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Trải Nghiệm Điện Ảnh Đỉnh Cao</h1>
+    <p>Đặt vé nhanh chóng, chọn vị trí ngồi ưa thích chỉ trong vài thao tác</p>
+  </section>
+
+  <main class="container">
+    <h2>Phim Đang Chiếu</h2>
+    <div id="movies-container" class="movie-grid"></div>
+  </main>
+
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <div class="modal-header">
+        <h2 id="modalMovieTitle">Tên Phim</h2>
+        <p id="modalMovieMeta" class="meta-tag"></p>
+      </div>
+      <div class="modal-body">
+        <div class="step-box">
+          <label>1. Chọn Ngày & Suất Chiếu:</label>
+          <!-- Dòng hiển thị ngày chiếu -->
+          <div id="dateList" class="date-group"></div>
+          
+          <!-- Dòng hiển thị giờ chiếu -->
+          <div id="showtimeList" class="showtime-group" style="margin-top: 15px;"></div>
+        </div>
+
+        <div class="step-box">
+          <label>2. Sơ Đồ Chọn Ghế (Màn Hình Ở Trên):</label>
+          <div class="screen">MÀN HÌNH CHIẾU</div>
+          <div id="seatMap" class="seat-map"></div>
+          <div class="seat-legend">
+            <div><span class="seat-sample available"></span> Ghế trống</div>
+            <div><span class="seat-sample selected"></span> Đang chọn</div>
+            <div><span class="seat-sample occupied"></span> Đã bán</div>
+          </div>
+        </div>
+        <div class="step-box">
+          <label>3. Thông Tin Khách Hàng:</label>
+          <form id="bookingForm" class="user-form">
+            <input type="text" id="custName" placeholder="Họ và tên *" required>
+            <input type="tel" id="custPhone" placeholder="Số điện thoại *" required>
+            <input type="email" id="custEmail" placeholder="Email nhận vé *" required>
+            <div class="summary-box">
+              <p>Phòng chiếu: <b id="summaryRoom">-</b></p>
+              <p>Ghế chọn: <b id="summarySeats">Chưa chọn</b></p>
+              <p>Tổng tiền: <b id="summaryPrice" class="price-highlight">0 VNĐ</b></p>
+            </div>
+            <button type="submit" class="submit-btn">XÁC NHẬN ĐẶT VÉ</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL ĐĂNG NHẬP -->
+<div id="loginModal" class="modal">
+  <div class="modal-content" style="max-width: 400px;">
+    <div class="modal-header">
+      <h2>ĐĂNG NHẬP</h2>
+      <button onclick="closeAuthModals()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="email" id="loginEmail" required placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu:</label>
+          <input type="password" id="loginPassword" required placeholder="******">
+        </div>
+        <button type="submit" style="width: 100%; margin-top: 15px;">Đăng Nhập</button>
+      </form>
+      <p style="text-align: center; margin-top: 15px; font-size: 13px;">
+        Chưa có tài khoản? <a href="#" onclick="switchModal('register')" style="color: #38bdf8;">Đăng ký ngay</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ĐĂNG KÝ -->
+<div id="registerModal" class="modal">
+  <div class="modal-content" style="max-width: 400px;">
+    <div class="modal-header">
+      <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
+      <button onclick="closeAuthModals()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Họ và tên:</label>
+          <input type="text" id="regName" required placeholder="Nguyễn Văn A">
+        </div>
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="email" id="regEmail" required placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại:</label>
+          <input type="tel" id="regPhone" required placeholder="0901234567">
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu:</label>
+          <input type="password" id="regPassword" required placeholder="******">
+        </div>
+        <button type="submit" style="width: 100%; margin-top: 15px; background: #22c55e;">Tạo Tài Khoản</button>
+      </form>
+      <p style="text-align: center; margin-top: 15px; font-size: 13px;">
+        Đã có tài khoản? <a href="#" onclick="switchModal('login')" style="color: #38bdf8;">Đăng nhập</a>
+      </p>
+    </div>
+  </div>
+</div>
+  <!-- MODAL XÁC NHẬN THÔNG TIN ĐẶT VÉ -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content" style="max-width: 450px;">
+      <div class="modal-header">
+        <h2>XÁC NHẬN THÔNG TIN ĐẶT VÉ</h2>
+        <button onclick="closeConfirmModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-details">
+          <p><strong>🎬 Phim:</strong> <span id="confirmMovie"></span></p>
+          <p><strong>📅 Ngày chiếu:</strong> <span id="confirmDate"></span></p>
+          <p><strong>⏰ Suất chiếu:</strong> <span id="confirmShowtime"></span></p>
+          <p><strong>🚪 Phòng chiếu:</strong> <span id="confirmRoom"></span></p>
+          <p><strong>💺 Vị trí ghế:</strong> <span id="confirmSeats" style="color: #4ade80; font-weight: bold;"></span></p>
+          <hr style="border-color: #334155; margin: 12px 0;">
+          <p><strong>👤 Họ và tên:</strong> <span id="confirmName"></span></p>
+          <p><strong>📞 Số điện thoại:</strong> <span id="confirmPhone"></span></p>
+          <p><strong>📧 Email:</strong> <span id="confirmEmail"></span></p>
+          <hr style="border-color: #334155; margin: 12px 0;">
+          <p style="font-size: 17px; color: #38bdf8;"><strong>💰 Tổng thanh toán:</strong> <span id="confirmPrice" style="font-weight: bold;"></span></p>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="button" style="background: #64748b; flex: 1; padding: 10px;" onclick="closeConfirmModal()">Sửa lại</button>
+          <button type="button" style="background: #22c55e; flex: 1; padding: 10px;" onclick="submitFinalBooking()">Xác nhận & Đặt vé</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Biểu tượng Robot Chatbot nổi góc dưới -->
+  <div id="chatbot-launcher" onclick="toggleChatbot()" title="Trợ lý tư vấn">🤖</div>
+
+  <!-- Cửa sổ khung Chat -->
+  <div id="chatbot-box" class="chat-box">
+    <div class="chat-header">
+      <span>🤖 Trợ Lý CineBot</span>
+      <button onclick="toggleChatbot()">&times;</button>
+    </div>
+    <div id="chat-messages" class="chat-messages">
+      <div class="bot-msg">Xin chào! Tôi là CineBot 🤖. Bạn cần tư vấn phim hay tra cứu mã vé nào?</div>
+    </div>
+    <form id="chat-form" class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Hỏi giá vé, tra cứu mã vé..." required>
+      <button type="submit">Gửi</button>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
